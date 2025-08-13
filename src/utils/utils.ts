@@ -1,5 +1,6 @@
 import { InvalidArgumentError, program } from '@commander-js/extra-typings';
 import i18next from 'i18next';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import type { Callback, RootOptions } from '../@types/types.ts';
 import { DatabaseManager } from '../classes/database-manager.ts';
@@ -92,4 +93,11 @@ export function parseUserId(value: string)
 	if (parsed == null) throw new InvalidArgumentError(i18next.t('errors.invalidUserIdFormat'));
 
 	return parsed;
+}
+
+export function hashSteamId64(input: string)
+{
+	const buffer = Buffer.from(input, 'utf-16le');
+	const hash = createHash('sha1').update(buffer).digest();
+	return Array.from(hash);
 }
